@@ -71,6 +71,7 @@ const strings = {
   panelHeading: "Kartlag",
   activeHeading: "Aktivt lag",
   downloadLabel: "Last ned",
+  zenodoLabel: "Sjå datasettet",
   error: "Klarte ikkje å laste kartlaget.",
   tabs: { map: "Kart", data: "Data", methods: "Metode" },
   methodsParagraphs: [
@@ -220,6 +221,13 @@ const strings = {
                 <span class="dl-action">{strings.downloadLabel}</span>
                 <span id="download-name" class="dl-name"></span>
                 <span id="download-size" class="dl-size"></span>
+              </span>
+            </a>
+            <a class="download-btn zenodo-btn" href={`https://doi.org/${zenodoRecord.doi}`} target="_blank" rel="noopener">
+              <img class="zenodo-logo" src={`${base}/images/zenodo-logo.svg`} alt="Zenodo" />
+              <span class="dl-text">
+                <span class="dl-action">{strings.zenodoLabel}</span>
+                <span class="dl-size">DOI {zenodoRecord.doi.split("/")[0]}/<wbr />{zenodoRecord.doi.split("/").slice(1).join("/")}</span>
               </span>
             </a>
           </div>
@@ -1176,6 +1184,15 @@ const strings = {
   border: 1px solid var(--green);
 }
 .download-btn-outline:hover { background: var(--green-tint); }
+/* Map tab: link to the dataset on Zenodo, in Zenodo's own navbar colours + wordmark */
+.zenodo-btn {
+  margin-top: 0.5rem;
+  background: linear-gradient(to right, #0047a8 0%, #2bbcff 100%);
+}
+.zenodo-btn:hover { background: linear-gradient(to right, #003a8a 0%, #1a9fe0 100%); }
+.zenodo-logo { height: 1.25rem; width: auto; flex-shrink: 0; }
+.zenodo-btn .dl-text { min-width: 0; }
+.zenodo-btn .dl-size { opacity: 0.9; overflow-wrap: anywhere; }
 
 /* Data tab: provenance report links */
 .report-block {
