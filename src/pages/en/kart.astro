@@ -60,6 +60,9 @@ const DATASET_ROWS_SHOWN = 10;
 
 // Data provenance report in the Zenodo record (null if the record has none)
 const report = zenodoRecord.report;
+
+// Zenodo community holding all Hotspot datasets (button on the Map tab links here)
+const zenodoCommunityUrl = "https://zenodo.org/communities/gjaerevoll-hotspots/";
 const fmtSize = (b) => (b < 1024 * 1024 ? `${Math.round(b / 1024)} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 const fmt = new Intl.NumberFormat("en-US");
 
@@ -71,7 +74,7 @@ const strings = {
   panelHeading: "Layers",
   activeHeading: "Active layer",
   downloadLabel: "Download",
-  zenodoLabel: "View dataset",
+  zenodoLabel: "Our datasets",
   error: "Could not load the map layer.",
   tabs: { map: "Map", data: "Data", methods: "Methods" },
   methodsParagraphs: [
@@ -223,11 +226,11 @@ const strings = {
                 <span id="download-size" class="dl-size"></span>
               </span>
             </a>
-            <a class="download-btn zenodo-btn" href={`https://doi.org/${zenodoRecord.doi}`} target="_blank" rel="noopener">
+            <a class="download-btn zenodo-btn" href={zenodoCommunityUrl} target="_blank" rel="noopener">
               <img class="zenodo-logo" src={`${base}/images/zenodo-logo.svg`} alt="Zenodo" />
               <span class="dl-text">
                 <span class="dl-action">{strings.zenodoLabel}</span>
-                <span class="dl-size">DOI {zenodoRecord.doi.split("/")[0]}/<wbr />{zenodoRecord.doi.split("/").slice(1).join("/")}</span>
+                <span class="dl-size">Hotspots – Gjærevoll Centre</span>
               </span>
             </a>
           </div>
@@ -1184,7 +1187,7 @@ const strings = {
   border: 1px solid var(--green);
 }
 .download-btn-outline:hover { background: var(--green-tint); }
-/* Map tab: link to the dataset on Zenodo, in Zenodo's own navbar colours + wordmark */
+/* Map tab: link to the Hotspots community on Zenodo, in Zenodo's own navbar colours + wordmark */
 .zenodo-btn {
   margin-top: 0.5rem;
   background: linear-gradient(to right, #0047a8 0%, #2bbcff 100%);
